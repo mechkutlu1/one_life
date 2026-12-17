@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0c0b">
+<meta name="description" content="ONE LIFE — Become the GOAT. Küçük başla. İstikrarlı ol. Zirveye ulaş.">
+<title>ONE LIFE · Become the GOAT</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0c0b;--card:#171513;--card2:#1e1b18;--line:#2c2823;--gold:#d8b46e;--gold2:#b8914a;
+  --text:#f3ece0;--muted:#9b9286;--ok:#d8b46e;--blue:#7fa6c9;--danger:#d97a6a;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px}
+body{min-height:100vh;display:flex;justify-content:center}
+#app{width:100%;max-width:480px;min-height:100vh;position:relative;padding-bottom:calc(76px + var(--safe-b))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea,select{font:inherit;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%}
+textarea{resize:vertical;min-height:70px}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:700;letter-spacing:.2px}
+.muted{color:var(--muted)}
+.eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600}
+.eyebrow::after{content:"";display:block;width:34px;height:1px;background:var(--gold);margin-top:6px;opacity:.7}
+
+/* top bar */
+.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:16px 18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:4px;font-size:14px}
+.brand svg{width:26px;height:26px}
+.pills{display:flex;gap:8px;align-items:center}
+.pill{display:flex;gap:5px;align-items:center;font-weight:600;font-size:14px;background:rgba(13,12,11,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08);padding:6px 10px;border-radius:999px}
+.iconbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(13,12,11,.55);border:1px solid rgba(255,255,255,.08)}
+
+/* hero */
+.hero{position:relative;height:330px;overflow:hidden}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .emblem{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:190px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,var(--bg))}
+.sec{padding:0 20px}
+.lvltitle{font-size:44px;line-height:1.05;margin:8px 0 2px}
+.lvltitle.goat{font-family:var(--serif);font-size:72px;letter-spacing:2px}
+.sub{font-size:12px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+
+/* tasks */
+.rowhead{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 6px}
+.rowhead h3{font-family:var(--sans);font-size:18px;font-weight:600}
+.task{display:flex;align-items:center;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.chk{flex:0 0 26px;height:26px;border-radius:50%;border:1.6px solid #6f675d;display:grid;place-items:center}
+.task.done .chk{background:var(--gold);border-color:var(--gold)}
+.task.done .chk::after{content:"";width:10px;height:6px;border-left:2.4px solid #1a1612;border-bottom:2.4px solid #1a1612;transform:rotate(-45deg) translate(1px,-1px)}
+.task .tt{flex:1;font-size:16px}
+.task.done .tt{color:var(--muted)}
+.task .tt small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.task .min{color:var(--muted);font-size:14px}
+.newtag{font-size:10px;letter-spacing:1.5px;font-weight:700;background:var(--gold);color:#1a1612;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px}
+.cta{display:block;width:100%;margin:20px 0 6px;padding:16px;border-radius:14px;font-weight:700;font-size:17px;color:#1a1612;background:linear-gradient(180deg,#e9cf95,#c19a55);box-shadow:0 6px 20px rgba(216,180,110,.18)}
+.cta.ghost{background:none;color:var(--gold);border:1px solid var(--gold2);box-shadow:none}
+.cta:disabled{opacity:.45}
+.note{font-size:13px;color:var(--muted);line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.bar{height:8px;border-radius:99px;background:#2b2722;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#b8914a,#ecd49d);border-radius:99px}
+
+/* nav */
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:rgba(13,12,11,.96);border-top:1px solid var(--line);padding:8px 6px calc(8px + var(--safe-b));z-index:20}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted);padding:4px 0;position:relative}
+nav button svg{width:22px;height:22px}
+nav button.on{color:var(--gold)}
+nav button.on::after{content:"";position:absolute;bottom:-6px;width:40px;height:2px;background:var(--gold);border-radius:2px}
+
+/* path */
+.unit{margin:22px 16px 6px;border-radius:16px;padding:14px 16px;background:linear-gradient(135deg,#2a241c,#1a1713);border:1px solid #3a3227;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.unit.cur{background:linear-gradient(135deg,#c9a45e,#9c7838);color:#1a1612;border-color:#d8b46e}
+.unit.cur .muted{color:#3b2f1c}
+.unit .u1{font-size:11px;letter-spacing:2px;font-weight:700;text-transform:uppercase;opacity:.85}
+.unit .u2{font-family:var(--serif);font-size:21px;font-weight:700;margin-top:2px}
+.unit .u3{font-size:12px;margin-top:4px}
+.unit .badge{font-size:26px}
+.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:20px 26px 6px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.pathwrap{position:relative;padding:10px 0 20px}
+.node{position:relative;width:70px;height:62px;margin:14px auto;display:block}
+.node .disc{position:absolute;inset:0;border-radius:50%;background:#3a352f;box-shadow:0 7px 0 #24201c;display:grid;place-items:center}
+.node .disc svg{width:30px;height:30px;color:#7b7268}
+.node.done .disc{background:linear-gradient(180deg,#e7cb8e,#c19a55);box-shadow:0 7px 0 #7e6131}
+.node.done .disc svg{color:#3b2c14}
+.node.cur .disc{background:linear-gradient(180deg,#f0d69d,#cfa862);box-shadow:0 7px 0 #8a6a35,0 0 0 8px rgba(216,180,110,.18)}
+.node.cur .disc svg{color:#2d220f}
+.node.cur::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:3px solid rgba(216,180,110,.35);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.15);opacity:0}}
+.node .tip{position:absolute;bottom:calc(100% + 16px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--card);border:2px solid var(--gold);color:var(--gold);font-weight:800;font-size:13px;letter-spacing:1.5px;padding:8px 12px;border-radius:12px}
+.node .tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--gold)}
+.node .lbl{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:10px;font-size:11px;color:var(--muted);white-space:nowrap}
+.node.chest.ready .disc{background:linear-gradient(180deg,#f2dda6,#d8b46e);animation:wob 1.6s infinite}
+@keyframes wob{0%,100%{transform:rotate(0)}10%{transform:rotate(-6deg)}20%{transform:rotate(6deg)}30%{transform:rotate(0)}}
+.deco{position:absolute;width:84px;opacity:.9;pointer-events:none}
+
+/* progress */
+.lvlrow{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;margin:6px 0}
+.lvlrow.cur{background:var(--card2);border:1px solid #3a3227}
+.lvlrow .dot{width:18px;height:18px;border-radius:50%;border:1.6px solid #6f675d;flex:0 0 18px}
+.lvlrow.done .dot{background:transparent;border-color:var(--gold);position:relative}
+.lvlrow.done .dot::after{content:"";position:absolute;left:4px;top:4px;width:7px;height:4px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.lvlrow.cur .dot{border-color:var(--gold);box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 10px var(--gold)}
+.lvlrow .n{color:var(--muted);width:24px}
+.lvlrow .nm{flex:1;font-weight:500}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font-family:var(--serif);font-size:28px}
+.stat span{font-size:12px;color:var(--muted)}
+.kv{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+.kv b{font-size:18px}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;margin-top:10px}
+.heat i{aspect-ratio:1;border-radius:4px;background:#24211d}
+.heat i.p{background:#5c4a2c}.heat i.c{background:var(--gold)}.heat i.f{background:#41566a}.heat i.t{outline:1.5px solid #fff3}
+.areabar{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14px}
+.areabar .l{width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.areabar .bar{flex:1}
+.areabar .v{width:52px;text-align:right;color:var(--muted);font-size:13px}
+.ring{display:flex;gap:16px;align-items:center}
+.ring svg{width:110px;height:110px;flex:0 0 110px}
+
+/* sheet & modal */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{width:100%;max-width:480px;background:var(--card);border-radius:22px 22px 0 0;border-top:1px solid var(--line);padding:22px 20px calc(22px + var(--safe-b));max-height:92vh;overflow:auto;animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.grab{width:40px;height:4px;border-radius:4px;background:#3d3731;margin:-8px auto 16px}
+.timer{font-family:var(--serif);font-size:64px;text-align:center;margin:12px 0 4px;font-variant-numeric:tabular-nums}
+.btnrow{display:flex;gap:10px}
+.btnrow .cta{margin:10px 0}
+label.f{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+.center{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(0,0,0,.72);animation:fade .2s;padding:24px}
+.celebrate{width:100%;max-width:380px;text-align:center;background:var(--card);border:1px solid #3a3227;border-radius:24px;padding:26px 22px;position:relative;overflow:hidden}
+.celebrate .emb{width:150px;margin:0 auto}
+.celebrate h2{font-size:32px;margin:10px 0 6px}
+.spark{position:absolute;width:6px;height:12px;border-radius:2px;top:-20px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(520px) rotate(540deg);opacity:0}}
+.opt{display:block;width:100%;text-align:left;padding:14px;border:1px solid var(--line);border-radius:14px;margin:8px 0;background:var(--card2)}
+.opt.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.opt b{display:block;margin-bottom:3px}
+.opt span{font-size:13px;color:var(--muted)}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.sw{width:46px;height:28px;border-radius:99px;background:#3a352f;position:relative;flex:0 0 46px}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#bdb3a6;transition:.2s}
+.sw.on{background:var(--gold2)}.sw.on::after{left:21px;background:#fff6e3}
+.toast{position:fixed;left:50%;bottom:calc(92px + var(--safe-b));transform:translateX(-50%);background:#2a251f;border:1px solid #3e362c;color:var(--text);padding:10px 16px;border-radius:12px;z-index:60;font-size:14px;animation:fade .2s}
+.onb{min-height:100vh;display:flex;flex-direction:column}
+.onb .hero{height:44vh}
+.tx{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:14px}
+.tx .p{color:var(--gold);font-weight:600}.tx .m{color:var(--danger);font-weight:600}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ============================================================
+   ONE LIFE · Become the GOAT
+   Start small. Stay consistent. Reach the summit.
+   All data stays on the device (localStorage). No server.
+   ============================================================ */
+const K = 'onelife.v1';
+
+const AREAS = {
+  plan:      {e:'📝', t:'Günlük plan',          a:'Disiplin',            tip:'Bugünün en önemli 3 işini yaz. 5 dakikayı geçme; plan, işi yapmanın yerini tutmaz.'},
+  okuma:     {e:'📚', t:'Kitap oku',            a:'Zihinsel gelişim',    tip:'Telefonu başka odaya bırak. Sayfa değil dakika say; az ama her gün.'},
+  hareket:   {e:'🏃', t:'Yürüyüş / egzersiz',   a:'Fiziksel gelişim',    tip:'Tempolu yürüyüş de sayılır. Konuşabiliyor ama şarkı söyleyemiyorsan orta yoğunluktasın. Çocukla parkta yürümek de geçerli.'},
+  meditasyon:{e:'🧘', t:'Meditasyon / nefes',   a:'Zihinsel dinginlik',  tip:'Rahat otur. 4 saniye nefes al, 6 saniye ver. Dikkatin dağılınca nazikçe nefese dön.'},
+  gunluk:    {e:'🌙', t:'Günlük tut',           a:'Öz değerlendirme',    tip:'Üç soru: Bugün ne iyi gitti? Neyi farklı yapardım? Yarın için tek bir adım ne?'},
+  dijital:   {e:'📵', t:'Telefonsuz zaman',     a:'Dijital denge',       tip:'Bildirimleri kapat ya da telefonu başka odaya koy. Ailenle, doğayla ya da kendinle ol.'},
+  beceri:    {e:'🧠', t:'Yeni beceri',          a:'Dil, yazılım, mesleki eğitim', tip:'Tek bir konu seç ve ona sadık kal. Her gün küçük bir ders, bir alıştırma.'},
+  odak:      {e:'🎯', t:'Odaklı çalışma',       a:'Üretkenlik',          tip:'Tek iş, tek sekme. Zamanlayıcıyı başlat ve bitene kadar bölünme.'}
+};
+const ORDER = ['plan','okuma','hareket','meditasyon','gunluk','dijital','beceri','odak'];
+
+/* The path: areas unlock one by one, durations grow slowly ("dengeli" tempo). */
+const UNITS = [
+  {n:1, from:1,  to:7,   title:'Küçük başla',   neu:['plan','okuma','hareket'], dur:{plan:5,okuma:10,hareket:10}},
+  {n:2, from:8,  to:14,  title:'Sakin zihin',   neu:['meditasyon'], dur:{plan:5,okuma:10,hareket:15,meditasyon:5}},
+  {n:3, from:15, to:21,  title:'Kendini tanı',  neu:['gunluk'],     dur:{plan:5,okuma:15,hareket:15,meditasyon:5,gunluk:3}},
+  {n:4, from:22, to:35,  title:'Dijital denge', neu:['dijital'],    dur:{plan:5,okuma:15,hareket:20,meditasyon:5,gunluk:5,dijital:15}},
+  {n:5, from:36, to:49,  title:'Yeni beceri',   neu:['beceri'],     dur:{plan:5,okuma:20,hareket:20,meditasyon:10,gunluk:5,dijital:20,beceri:10}},
+  {n:6, from:50, to:66,  title:'Derin odak',    neu:['odak'],       dur:{plan:5,okuma:25,hareket:25,meditasyon:10,gunluk:5,dijital:30,beceri:15,odak:25}},
+  {n:7, from:67, to:100, title:'Zirve',         neu:[],             dur:{plan:5,okuma:30,hareket:30,meditasyon:10,gunluk:5,dijital:30,beceri:20,odak:45}}
+];
+const FIXED = {plan:1, gunluk:1};          // not scaled by tempo
+const TEMPO = {
+  hafif:   {m:0.6,  name:'Hafif',    d:'Yoğun çalışıyorum, çocuğum var ya da yeni başlıyorum. Süreler yaklaşık %40 kısa.'},
+  dengeli: {m:1,    name:'Dengeli',  d:'Önerilen tempo. Zirvede: 30 dk okuma, 30 dk hareket, 45 dk odak.'},
+  iddiali: {m:1.25, name:'İddialı',  d:'Zamanım ve enerjim var. Süreler yaklaşık %25 uzun.'}
+};
+const LEVELS = [
+  {n:1, name:'Oğlak',            en:'Kid',                 from:0,  to:21},
+  {n:2, name:'Genç dağ keçisi',  en:'Young ibex',          from:21, to:66},
+  {n:3, name:'GOAT',             en:'Greatest of all time', from:66, to:365}
+];
+const WHO_MIN = 150, WHO_MAX = 300;
+const FREEZE_PRICE = 200, FREEZE_MAX = 2;
+
+/* ---------- state ---------- */
+let S = load();
+let UI = {tab:'today'};
+let T = null;   // running timer {id, total, endAt, left, running}
+let tick = null;
+
+function load(){ try{ return JSON.parse(localStorage.getItem(K)); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(K, JSON.stringify(S)); }catch(e){} }
+function fresh(name, tempo){
+  return {v:1, name:name||'', tempo:tempo||'dengeli', off:{}, start:todayKey(), days:{}, xp:0, lc:100,
+          freezes:1, best:0, chests:{}, lastCheck:todayKey(), log:[{t:Date.now(), d:'Başlangıç hediyesi', a:100}]};
+}
+
+/* ---------- dates ---------- */
+const pad = n => String(n).padStart(2,'0');
+const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const dateOf = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y, m-1, d); };
+const addDays = (k, n) => { const d = dateOf(k); d.setDate(d.getDate()+n); return keyOf(d); };
+const todayKey = () => keyOf(new Date());
+
+/* ---------- logic ---------- */
+const completedCount = () => Object.values(S.days).filter(d => d.complete).length;
+function unitFor(dayNo){
+  const u = UNITS.find(u => dayNo >= u.from && dayNo <= u.to);
+  if (u) return u;
+  const last = UNITS[UNITS.length-1];
+  const k = Math.floor((dayNo - 101) / 30);
+  return {n:8+k, from:101+k*30, to:130+k*30, title:'Zirvede kal', neu:[], dur:last.dur};
+}
+function unitsUpTo(dayNo){
+  const out = []; let d = 1;
+  while (d <= dayNo){ const u = unitFor(d); out.push(u); d = u.to + 1; }
+  return out;
+}
+function scale(a, v){
+  if (FIXED[a]) return v;
+  const m = TEMPO[S.tempo].m;
+  return Math.max(3, Math.round(v*m/5)*5);
+}
+function tasksFor(dayNo){
+  const u = unitFor(dayNo);
+  return ORDER.filter(a => u.dur[a] != null && !S.off[a])
+              .map(a => ({id:a, min:scale(a, u.dur[a]), neu: u.neu.includes(a) && dayNo === u.from}));
+}
+const needFor = n => n <= 3 ? n : Math.ceil(n * 0.75);
+function today(){
+  const key = todayKey();
+  const rec = S.days[key] || {tasks:{}};
+  rec.tasks = rec.tasks || {};
+  const dayNo = rec.complete ? rec.dayNo : completedCount() + 1;
+  const tasks = tasksFor(dayNo);
+  const done = tasks.filter(t => rec.tasks[t.id]).length;
+  return {key, rec, dayNo, tasks, done, need:needFor(tasks.length), unit:unitFor(dayNo)};
+}
+const levelOf = cnt => cnt >= 66 ? LEVELS[2] : cnt >= 21 ? LEVELS[1] : LEVELS[0];
+function streakEndingAt(k){
+  let c = 0, d = k, guard = 0;
+  while (guard++ < 4000){
+    const r = S.days[d];
+    if (r && r.complete) c++;
+    else if (!(r && r.frozen)) break;
+    d = addDays(d, -1);
+  }
+  return c;
+}
+function streak(){
+  const k = todayKey();
+  return S.days[k] && S.days[k].complete ? streakEndingAt(k) : streakEndingAt(addDays(k, -1));
+}
+function addLC(a, d){ S.lc += a; S.log.unshift({t:Date.now(), d, a}); S.log = S.log.slice(0, 60); }
+
+/* Use streak shields automatically for missed days (Duolingo "streak freeze"). */
+function processMissed(){
+  const t = todayKey();
+  let d = S.lastCheck;
+  if (d >= t){ S.lastCheck = t; return; }
+  const used = [];
+  while (d < t){
+    const r = S.days[d];
+    if (!(r && (r.complete || r.frozen))){
+      if (S.freezes > 0 && streakEndingAt(addDays(d, -1)) > 0){
+        S.freezes--; S.days[d] = Object.assign(r || {tasks:{}}, {frozen:true}); used.push(d);
+      }
+    }
+    d = addDays(d, 1);
+  }
+  S.lastCheck = t; save();
+  if (used.length) setTimeout(() => toast(`🛡️ Seri kalkanı ${used.length} günü korudu`), 400);
+}
+
+function setTask(id, min, note){
+  const I = today();
+  const rec = I.rec;
+  const wasDone = !!rec.tasks[id];
+  rec.tasks[id] = {min:Math.max(0, +min || 0), note:note || '', at:Date.now()};
+  S.days[I.key] = rec;
+  if (!wasDone){ S.xp += 10 + (+min || 0); addLC(5, `${AREAS[id].t} tamamlandı`); }
+  const done = I.tasks.filter(t => rec.tasks[t.id]).length;
+  if (!rec.complete && done >= I.need){
+    rec.complete = true; rec.dayNo = I.dayNo;
+    S.xp += 50; addLC(20, `Gün ${I.dayNo} tamamlandı`);
+    const st = streak(); S.best = Math.max(S.best, st);
+    save(); render();
+    const cnt = completedCount();
+    if (cnt === 21 || cnt === 66){ addLC(200, `Seviye atlandı: ${levelOf(cnt).name}`); save(); celebrate('level', levelOf(cnt)); }
+    else if (I.unit.to === I.dayNo){ addLC(100, `Bölüm ${I.unit.n} tamamlandı`); save(); celebrate('unit', I.unit); }
+    else celebrate('day', {dayNo:I.dayNo, streak:st});
+    return;
+  }
+  save(); render();
+}
+function undoTask(id){
+  const I = today();
+  delete I.rec.tasks[id];
+  S.days[I.key] = I.rec; save(); render();
+}
+
+/* ---------- graphics ---------- */
+function scene(level){
+  const skies = [
+    ['#2d3a4a','#8a6a4f','#e3a86b'],
+    ['#1f2a38','#6c5644','#d99a5c'],
+    ['#141c26','#5a4432','#f0b86a']
+  ][level-1];
+  return `<svg class="scene" viewBox="0 0 400 330" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky${level}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${skies[0]}"/><stop offset=".62" stop-color="${skies[1]}"/><stop offset="1" stop-color="${skies[2]}"/>
+    </linearGradient>
+    <radialGradient id="sun${level}"><stop offset="0" stop-color="#fff3d4"/><stop offset=".35" stop-color="#f6cf87" stop-opacity=".9"/><stop offset="1" stop-color="#f6cf87" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="400" height="330" fill="url(#sky${level})"/>
+  <circle cx="${level===3?320:300}" cy="${level===3?150:175}" r="${level===3?90:70}" fill="url(#sun${level})"/>
+  <path d="M0 210 L60 150 L95 175 L150 110 L205 170 L250 125 L300 175 L345 135 L400 180 L400 330 L0 330Z" fill="#4b4a52" opacity=".55"/>
+  <path d="M150 110 L165 128 L156 126 L146 140 L138 128Z M250 125 L262 140 L253 138 L245 150 L238 141Z" fill="#e9e4dc" opacity=".55"/>
+  <path d="M0 250 L70 200 L120 228 L190 170 L250 230 L310 195 L400 240 L400 330 L0 330Z" fill="#2c2a2c"/>
+  <ellipse cx="200" cy="250" rx="260" ry="26" fill="#cfc7bd" opacity=".16"/>
+  <path d="M-10 330 L40 268 L120 250 L170 262 L230 248 L300 262 L360 252 L410 290 L410 330Z" fill="#1a1715"/>
+</svg>`;
+}
+/* Ibex emblem: horns grow with the level. */
+function goat(level, cls=''){
+  const horns = {
+    1:'M91 78 C 88 64 84 57 79 55',
+    2:'M91 78 C 84 52 66 38 52 44',
+    3:'M91 78 C 78 34 44 14 22 32 C 16 38 18 48 26 50'
+  }[level];
+  const w = {1:9, 2:11, 3:13}[level];
+  const mirror = `<g transform="translate(200,0) scale(-1,1)">`;
+  const h = `<path d="${horns}" stroke="url(#hg)" stroke-width="${w}" fill="none" stroke-linecap="round"/>
+             <path d="${horns}" stroke="#7a5a2c" stroke-width="${w}" fill="none" stroke-linecap="butt" stroke-dasharray="1.6 5" opacity=".55"/>`;
+  return `<svg class="${cls}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dca4"/><stop offset="1" stop-color="#b8914a"/></linearGradient>
+    <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b48a5a"/><stop offset="1" stop-color="#6e4f30"/></linearGradient>
+  </defs>
+  ${level===3 ? '<circle cx="100" cy="112" r="92" fill="none" stroke="#d8b46e" stroke-opacity=".25" stroke-width="1.5"/>' : ''}
+  ${h}${mirror}${h}</g>
+  <ellipse cx="68" cy="96" rx="15" ry="6" transform="rotate(-20 68 96)" fill="#8a6640"/>
+  <ellipse cx="132" cy="96" rx="15" ry="6" transform="rotate(20 132 96)" fill="#8a6640"/>
+  <path d="M100 70 C 82 70 74 84 76 100 C 78 122 88 150 100 162 C 112 150 122 122 124 100 C 126 84 118 70 100 70 Z" fill="url(#fg)"/>
+  <path d="M100 76 C 96 100 96 130 100 156 C 104 130 104 100 100 76Z" fill="#d6b78c" opacity=".35"/>
+  <ellipse cx="88" cy="104" rx="3.4" ry="2.6" fill="#1a120b"/><ellipse cx="112" cy="104" rx="3.4" ry="2.6" fill="#1a120b"/>
+  <ellipse cx="100" cy="154" rx="7" ry="4" fill="#3b2a1a"/>
+  ${level>=2 ? '<path d="M93 160 Q100 182 107 160Z" fill="#8c6a44"/>' : ''}
+  ${level===3 ? '<path d="M92 162 Q100 196 108 162Z" fill="#7a5a36"/>' : ''}
+</svg>`;
+}
+const ICON = {
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H11v15H4.5c-.8 0-1.5.6-1.5 1.4z"/><path d="M21 5.5c0-.8-.7-1.5-1.5-1.5H13v15h6.5c.8 0 1.5.6 1.5 1.4z"/></svg>',
+  dumb:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="9" width="3" height="6" rx="1"/><rect x="5" y="7" width="3" height="10" rx="1"/><rect x="16" y="7" width="3" height="10" rx="1"/><rect x="19" y="9" width="3" height="6" rx="1"/><rect x="8" y="11" width="8" height="2"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
+  chest:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 10h18v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M4 9V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v2z" opacity=".75"/><rect x="10" y="10" width="4" height="5" rx="1" fill="#000" opacity=".35"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v5a5 5 0 0 1-10 0z"/><path d="M5 4H3v2a4 4 0 0 0 4 4V8a2 2 0 0 1-2-2zM19 4h2v2a4 4 0 0 1-4 4V8a2 2 0 0 0 2-2z" opacity=".7"/><rect x="11" y="13" width="2" height="4"/><rect x="7" y="18" width="10" height="3" rx="1"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  goatnode:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 9C9 5 6 3 3.5 4"/><path d="M14 9c1-4 4-6 6.5-5"/><path d="M12 8c-2.4 0-3.4 2-3 4 .4 2.6 1.6 6 3 8 1.4-2 2.6-5.4 3-8 .4-2-.6-4-3-4z" fill="currentColor"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  path:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 20l6-9 4 5 3-4 5 8"/><circle cx="17" cy="5" r="2"/></svg>',
+  bars:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-4M10 20v-8M15 20V8M20 20V4"/></svg>',
+  wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 9h14a3 3 0 0 1 3 3v0"/><circle cx="16.5" cy="14" r="1.2" fill="currentColor"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
+};
+const BRAND = `<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="#d8b46e" stroke-width="1.7" stroke-linecap="round"><path d="M11 10C9.5 5 6 3 3 4.5"/><path d="M13 10c1.5-5 5-7 8-5.5"/><path d="M12 9c-1.6 0-2.3 1.3-2 2.7.3 2 1 4.6 2 6.3 1-1.7 1.7-4.3 2-6.3.3-1.4-.4-2.7-2-2.7z"/></svg>ONE LIFE</div>`;
+
+/* ---------- views ---------- */
+function vToday(){
+  const I = today();
+  const cnt = completedCount();
+  const L = levelOf(cnt);
+  const st = streak();
+  const next = I.tasks.find(t => !I.rec.tasks[t.id]);
+  const goatTitle = L.n === 3;
+  return `
+  <div class="top">${BRAND}<div class="pills"><span class="pill">🔥 ${st}</span><span class="pill">Gün ${I.dayNo}</span><button class="iconbtn" data-act="settings" aria-label="Ayarlar">${ICON.gear}</button></div></div>
+  <div class="hero">${scene(L.n)}${goat(L.n,'emblem')}</div>
+  <div class="sec">
+    <div class="eyebrow">Seviye ${pad(L.n)}</div>
+    <h1 class="lvltitle ${goatTitle?'goat':''}">${L.name}</h1>
+    ${goatTitle ? `<div class="sub">${L.en}</div>` : ''}
+    <div class="rowhead"><h3>Bugünün görevleri</h3><span class="muted">${I.done}/${I.tasks.length}</span></div>
+    ${I.tasks.length ? I.tasks.map(t => {
+      const A = AREAS[t.id], d = I.rec.tasks[t.id];
+      return `<button class="task ${d?'done':''}" data-task="${t.id}">
+        <span class="chk"></span>
+        <span class="tt">${A.e} ${A.t}${t.neu?'<span class="newtag">YENİ</span>':''}<small>${A.a}</small></span>
+        <span class="min">${d ? d.min : t.min} dk</span></button>`;
+    }).join('') : `<p class="note">Tüm alanlar kapalı. Ayarlardan en az bir alanı aç.</p>`}
+    ${I.rec.complete
+      ? `<div class="card" style="text-align:center"><b style="font-family:var(--serif);font-size:20px">Gün ${I.dayNo} tamam ✓</b><p class="note" style="margin:6px 0 0">Yarın yolda bir adım daha. Kalan görevleri yine de yapabilirsin.</p></div>`
+      : `<p class="note" style="margin-top:12px">Günü tamamlamak için <b style="color:var(--text)">${I.need}/${I.tasks.length}</b> görev yeter. Hareket süresi haftalık DSÖ hedefine sayılır.</p>`}
+    ${next ? `<button class="cta" data-task="${next.id}">Sıradaki: ${AREAS[next.id].t}</button>` : ''}
+    <div class="card" style="display:flex;gap:12px;align-items:center">
+      <span style="font-size:26px">🏔️</span>
+      <div style="flex:1"><div style="font-size:13px" class="muted">Bölüm ${I.unit.n} · ${I.unit.title}</div>
+      <div class="bar" style="margin-top:8px"><i style="width:${Math.round(100*(I.dayNo-I.unit.from+(I.rec.complete?1:0))/(I.unit.to-I.unit.from+1))}%"></i></div></div>
+      <button class="muted" data-tab="path" style="font-size:13px">Yol ›</button>
+    </div>
+  </div>`;
+}
+
+function pathItems(units){
+  const items = [];
+  for (const u of units){
+    items.push({type:'unit', u});
+    const mid = Math.floor((u.from + u.to) / 2);
+    for (let d = u.from; d <= u.to; d++){
+      const isLevel = d === 21 || d === 66;
+      items.push({type: isLevel ? 'goat' : d === u.to ? 'trophy' : d === mid ? 'star' : 'lesson', day:d, u});
+      if (d === mid) items.push({type:'chest', day:d, id:'c'+u.n, u});
+    }
+  }
+  return items;
+}
+function vPath(){
+  const cnt = completedCount();
+  const I = today();
+  const curDay = I.rec.complete ? cnt + 1 : cnt + 1;
+  const units = unitsUpTo(unitFor(curDay).to + 1);
+  const items = pathItems(units);
+  const offs = [0, 44, 70, 44, 0, -44, -70, -44];
+  let i = 0, html = '', decoSide = 1;
+  for (const it of items){
+    if (it.type === 'unit'){
+      const u = it.u, cur = curDay >= u.from && curDay <= u.to, done = cnt >= u.to;
+      const neu = u.neu.map(a => AREAS[a].e + ' ' + AREAS[a].t).join(' · ');
+      html += `<div class="unit ${cur?'cur':''}"><div><div class="u1">Bölüm ${u.n} · Gün ${u.from}–${u.to}</div><div class="u2">${u.title}</div>
+        <div class="u3 muted">${neu ? 'Yeni: ' + neu : 'Tüm alanlar · tam program'}</div></div><div class="badge">${done?'✓':cur?'⛰️':'🔒'}</div></div>`;
+      if (u.n === 3 || u.n === 6) html += `<div class="divider">${u.n===3?'Seviye 2: Genç dağ keçisi':'Seviye 3: GOAT'}</div>`;
+      i = 0; decoSide *= -1;
+      html += `<div style="position:relative">`;
+      html += `<div class="deco" style="${decoSide>0?'top:190px;left:18px':'top:550px;right:18px'}">${goat(levelOf(Math.max(0,u.from-1)).n)}</div>`;
+      continue;
+    }
+    const x = offs[i++ % offs.length];
+    let state, icon, label = '';
+    if (it.type === 'chest'){
+      const reached = cnt >= it.day, opened = S.chests[it.id];
+      state = opened ? 'done' : reached ? 'ready' : '';
+      icon = ICON.chest;
+      label = opened ? 'Açıldı' : reached ? 'Aç!' : '';
+      html += `<button class="node chest ${state}" data-chest="${it.id}" data-reached="${reached?1:0}" style="transform:translateX(${x}px)"><span class="disc">${icon}</span>${label?`<span class="lbl">${label}</span>`:''}</button>`;
+    } else {
+      state = it.day <= cnt ? 'done' : it.day === curDay ? 'cur' : '';
+      icon = state === '' && it.type === 'lesson' ? ICON.lock
+           : it.type === 'star' ? ICON.star : it.type === 'trophy' ? ICON.trophy : it.type === 'goat' ? ICON.goatnode
+           : (it.day % 2 ? ICON.book : ICON.dumb);
+      html += `<button class="node ${state}" data-node="${it.day}" style="transform:translateX(${x}px)">
+        ${state==='cur' ? `<span class="tip">${I.rec.complete?'YARIN':'BAŞLA'}</span>` : ''}
+        <span class="disc">${icon}</span>${it.type==='goat'?`<span class="lbl">${it.day===21?'Genç dağ keçisi':'GOAT'}</span>`:''}</button>`;
+    }
+    const nextIt = items[items.indexOf(it)+1];
+    if (!nextIt || nextIt.type === 'unit') html += `</div>`;
+  }
+  return `<div class="top" style="position:sticky;background:var(--bg);border-bottom:1px solid var(--line)">${BRAND}<div class="pills"><span class="pill">🔥 ${streak()}</span><span class="pill">🪙 ${S.lc}</span></div></div>
+  <div class="divider" style="margin-top:14px">Küçük başla · İstikrarlı ol · Zirveye ulaş</div>
+  <div class="pathwrap">${html}</div>
+  <p class="note" style="text-align:center;padding:0 30px 20px">Yol takvimle değil tamamlanan günle ilerler. Bir gün kaçırırsan yolun silinmez; yalnızca seri sıfırlanır.</p>`;
+}
+
+function weekMoveMinutes(){
+  const now = new Date(); const dow = (now.getDay() + 6) % 7;   // Monday = 0
+  let k = addDays(todayKey(), -dow), sum = 0;
+  for (let i = 0; i <= dow; i++){ const r = S.days[k]; if (r && r.tasks && r.tasks.hareket) sum += r.tasks.hareket.min; k = addDays(k, 1); }
+  return sum;
+}
+function vProgress(){
+  const cnt = completedCount(), L = levelOf(cnt);
+  const span = L.to - L.from, prog = Math.min(1, (cnt - L.from) / span);
+  const totalTasks = Object.values(S.days).reduce((s, r) => s + Object.keys(r.tasks || {}).length, 0);
+  const mv = weekMoveMinutes();
+  const pct = Math.min(1, mv / WHO_MAX), pctMin = Math.min(1, mv / WHO_MIN);
+  const C = 2 * Math.PI * 46;
+  // last 7 days per area
+  const per = {}; let k = todayKey();
+  for (let i = 0; i < 7; i++){ const r = S.days[k]; if (r && r.tasks) for (const a in r.tasks) per[a] = (per[a] || 0) + r.tasks[a].min; k = addDays(k, -1); }
+  const maxA = Math.max(30, ...Object.values(per));
+  // heatmap 12 weeks
+  const dow = (new Date().getDay() + 6) % 7;
+  let hk = addDays(todayKey(), -(7*11 + dow)), cells = '';
+  for (let i = 0; i < 84; i++){
+    const r = S.days[hk]; const isT = hk === todayKey(); const fut = hk > todayKey();
+    let c = ''; if (r){ if (r.complete) c = 'c'; else if (r.frozen) c = 'f'; else if (r.tasks && Object.keys(r.tasks).length) c = 'p'; }
+    cells += `<i class="${c} ${isT?'t':''}" style="${fut?'opacity:.25':''}" title="${hk}"></i>`;
+    hk = addDays(hk, 1);
+  }
+  return `
+  <div class="top">${BRAND}<div class="pills"><span class="pill">${S.xp.toLocaleString('tr-TR')} XP</span></div></div>
+  <div class="hero" style="height:300px">${scene(L.n)}${goat(L.n,'emblem')}</div>
+  <div class="sec">
+    <div class="eyebrow">Seviye ${pad(L.n)}</div>
+    <h1 class="lvltitle ${L.n===3?'goat':''}" style="${L.n===3?'':'font-size:38px'}">${L.name}</h1>
+    ${L.n===3?`<div class="sub">${L.en}</div>`:''}
+    <div style="display:flex;align-items:center;gap:12px;margin:14px 0 4px"><div class="bar" style="flex:1"><i style="width:${Math.round(prog*100)}%"></i></div>
+      <span class="muted" style="font-size:14px">${cnt} / ${L.to} gün</span></div>
+    <p class="note">${L.n<3?`${L.to-cnt} gün sonra <b style="color:var(--text)">${LEVELS[L.n].name}</b>.`:`Zirvedesin. Hedef: bir yıl (${L.to} gün).`}</p>
+
+    <div class="rowhead"><h3>Gelişim yolu</h3></div>
+    ${LEVELS.map(l => { const st = cnt >= l.to && l.n<3 ? 'done' : l.n === L.n ? 'cur' : '';
+      return `<div class="lvlrow ${st}"><span class="dot"></span><span class="n">${pad(l.n)}</span><span class="nm">${l.name}</span><span class="muted" style="font-size:13px">${st==='done'?'✓':st==='cur'?'':'🔒'} ${l.from}. gün</span></div>`; }).join('')}
+
+    <div class="stats" style="margin-top:16px">
+      <div class="stat"><b>🔥 ${streak()}</b><span>Güncel seri</span></div>
+      <div class="stat"><b>${Math.max(S.best, streak())}</b><span>En uzun seri</span></div>
+      <div class="stat"><b>${totalTasks}</b><span>Tamamlanan görev</span></div>
+      <div class="stat"><b>${cnt}</b><span>Tamamlanan gün</span></div>
+    </div>
+
+    <div class="card"><div class="ring">
+      <svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="#2b2722" stroke-width="10"/>
+        <circle cx="55" cy="55" r="46" fill="none" stroke="#d8b46e" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 55 55)"/>
+        <line x1="55" y1="4" x2="55" y2="16" stroke="#f3ece0" stroke-width="2" transform="rotate(${360*WHO_MIN/WHO_MAX} 55 55)"/>
+        <text x="55" y="54" text-anchor="middle" fill="#f3ece0" font-family="Fraunces,Georgia" font-size="22" font-weight="700">${mv}</text>
+        <text x="55" y="72" text-anchor="middle" fill="#9b9286" font-size="10">dk / hafta</text></svg>
+      <div><b>Haftalık hareket</b><p class="note" style="margin:6px 0 0">DSÖ yetişkinler için haftada <b style="color:var(--text)">150–300 dk</b> orta yoğunlukta aktivite öneriyor. ${mv>=WHO_MIN?'Bu hafta alt sınırı geçtin 👏':`Alt sınıra ${WHO_MIN-mv} dk kaldı (${Math.round(pctMin*100)}%).`}</p></div>
+    </div></div>
+
+    <div class="card"><b>Son 7 gün · alanlara göre</b>
+      ${ORDER.filter(a => per[a]).map(a => `<div class="areabar"><span class="l">${AREAS[a].e} ${AREAS[a].t}</span><div class="bar"><i style="width:${Math.round(100*per[a]/maxA)}%"></i></div><span class="v">${per[a]} dk</span></div>`).join('') || '<p class="note">Henüz kayıt yok. İlk görevini tamamla.</p>'}
+    </div>
+
+    <div class="card"><b>Son 12 hafta</b><div class="heat">${cells}</div>
+      <p class="note" style="margin:10px 0 0">■ <span style="color:var(--gold)">tamamlandı</span> · ■ <span style="color:#a68650">kısmi</span> · ■ <span style="color:var(--blue)">kalkan</span></p></div>
+  </div>`;
+}
+
+function vWallet(){
+  return `
+  <div class="top" style="position:relative">${BRAND}</div>
+  <div class="sec" style="padding-top:8px">
+    <div class="eyebrow">Cüzdan</div>
+    <h1 class="lvltitle" style="font-size:52px">🪙 ${S.lc.toLocaleString('tr-TR')} <span style="font-size:20px" class="muted">LC</span></h1>
+    <p class="note">Life Coin; görev (+5), tamamlanan gün (+20), sandık (+50), bölüm (+100) ve seviye (+200) ile kazanılır.</p>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center"><div><b>🛡️ Seri kalkanı</b><p class="note" style="margin:4px 0 0">Kaçırdığın bir günde seriyi otomatik korur. En fazla ${FREEZE_MAX}.</p></div>
+      <span class="pill" style="font-size:16px">${S.freezes}/${FREEZE_MAX}</span></div>
+      <button class="cta" data-act="buyfreeze" ${S.lc < FREEZE_PRICE || S.freezes >= FREEZE_MAX ? 'disabled' : ''}>${FREEZE_PRICE} LC ile al</button>
+    </div>
+    <div class="kv"><span>Tamamlanan görev</span><b>${Object.values(S.days).reduce((s,r)=>s+Object.keys(r.tasks||{}).length,0)}</b></div>
+    <div class="kv"><span>Toplam XP</span><b>${S.xp.toLocaleString('tr-TR')}</b></div>
+    <div class="rowhead"><h3>Hareketler</h3></div>
+    ${S.log.slice(0, 20).map(x => `<div class="tx"><span>${x.d}<br><small class="muted">${new Date(x.t).toLocaleDateString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></span><span class="${x.a>=0?'p':'m'}">${x.a>=0?'+':''}${x.a}</span></div>`).join('')}
+  </div>`;
+}
+
+function vOnboard(step){
+  const o = UI.onb || (UI.onb = {step:0, name:'', tempo:'dengeli'});
+  if (o.step === 0) return `<div class="onb"><div class="hero">${scene(1)}${goat(1,'emblem')}</div><div class="sec">
+    <div class="eyebrow">One Life</div><h1 class="lvltitle" style="font-size:40px">Become the GOAT.</h1>
+    <p style="font-size:17px;line-height:1.5;margin:10px 0 4px">Start small. Stay consistent. Reach the summit.</p>
+    <p class="muted" style="margin:0 0 10px">Küçük başla. İstikrarlı ol. Zirveye ulaş.</p>
+    <p class="note">8 temel alan, tek tek açılır. Oğlak olarak başlarsın; 21. günde genç dağ keçisi, 66. günde GOAT olursun.</p>
+    <button class="cta" data-act="onbnext">Başla</button></div></div>`;
+  if (o.step === 1) return `<div class="sec" style="padding-top:40px">${BRAND}
+    <h2 style="font-size:30px;margin:28px 0 8px">Sana nasıl seslenelim?</h2>
+    <input id="nm" placeholder="Adın (isteğe bağlı)" value="${o.name}">
+    <h2 style="font-size:24px;margin:26px 0 6px">Temponu seç</h2>
+    <p class="note">Çalışan, okuyan veya çocuk sahibi biri için sürdürülebilir olan, en iyisidir. İstediğin zaman değiştirebilirsin.</p>
+    ${Object.entries(TEMPO).map(([k,v]) => `<button class="opt ${o.tempo===k?'on':''}" data-tempo="${k}"><b>${v.name}</b><span>${v.d}</span></button>`).join('')}
+    <button class="cta" data-act="onbnext">Devam</button></div>`;
+  return `<div class="sec" style="padding-top:40px">${BRAND}
+    <h2 style="font-size:30px;margin:28px 0 8px">Yolun</h2>
+    <p class="note">İlk gün her şeyi zorunlu tutmak hata olur. Üç küçük alışkanlıkla başlıyorsun; her bölümde bir yenisi eklenir.</p>
+    ${UNITS.map(u => `<div class="kv" style="padding:11px 0"><span><b>Bölüm ${u.n}</b> · ${u.title}<br><small class="muted">${u.neu.length? u.neu.map(a=>AREAS[a].e+' '+AREAS[a].t).join(', ') : 'Tam program'}</small></span><span class="muted" style="font-size:13px">Gün ${u.from}–${u.to}</span></div>`).join('')}
+    <p class="note" style="margin-top:12px">Günü tamamlamak için görevlerin yaklaşık %75'i yeter. Kötü bir gün yolunu silmez.</p>
+    <button class="cta" data-act="onbdone">Oğlak olarak başla 🐐</button></div>`;
+}
+
+/* ---------- sheets ---------- */
+function openTask(id){
+  const I = today(); const t = I.tasks.find(x => x.id === id); if (!t) return;
+  const A = AREAS[id], d = I.rec.tasks[id];
+  if (!T || T.id !== id) T = {id, total:t.min*60, left:t.min*60, running:false, endAt:0};
+  sheet(`<div class="grab"></div>
+    <div style="display:flex;gap:12px;align-items:center"><span style="font-size:34px">${A.e}</span><div><h2 style="font-size:24px">${A.t}</h2><div class="muted" style="font-size:13px">${A.a} · hedef ${t.min} dk</div></div></div>
+    <p class="note" style="margin-top:14px">${A.tip}</p>
+    <div class="timer" id="tm">${fmt(T.left)}</div>
+    <div class="btnrow"><button class="cta ghost" data-act="treset">Sıfırla</button><button class="cta" data-act="ttoggle" id="tbtn">${T.running?'Duraklat':'Zamanlayıcıyı başlat'}</button></div>
+    <label class="f">Süre (dk)</label><input id="tmin" type="number" inputmode="numeric" min="0" max="600" value="${d ? d.min : t.min}">
+    <label class="f">Kanıt / not (isteğe bağlı)</label><textarea id="tnote" placeholder="${id==='okuma'?'Ne okudun? Kitap, sayfa…':id==='gunluk'?'Bugün ne iyi gitti?':'Kısa bir not…'}">${d ? esc(d.note) : ''}</textarea>
+    <button class="cta" data-act="tdone" data-id="${id}">${d ? 'Güncelle' : 'Tamamladım ✓'}</button>
+    ${d ? `<button class="cta ghost" data-act="tundo" data-id="${id}">Geri al</button>` : ''}`);
+  startTick();
+}
+const fmt = s => `${pad(Math.floor(s/60))}:${pad(Math.floor(s%60))}`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function startTick(){
+  clearInterval(tick);
+  tick = setInterval(() => {
+    if (!T) return;
+    if (T.running){ T.left = Math.max(0, (T.endAt - Date.now()) / 1000); if (T.left <= 0){ T.running = false; done(); } }
+    const el = document.getElementById('tm'); if (el) el.textContent = fmt(Math.ceil(T.left));
+    const b = document.getElementById('tbtn'); if (b) b.textContent = T.running ? 'Duraklat' : T.left <= 0 ? 'Süre doldu 🎉' : T.left >= T.total ? 'Zamanlayıcıyı başlat' : 'Devam et';
+  }, 300);
+  function done(){
+    try{ navigator.vibrate && navigator.vibrate([200,100,200]); }catch(e){}
+    try{ const ac = new (window.AudioContext||window.webkitAudioContext)(); [0,.25,.5].forEach(t => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 660 + t*400; g.gain.setValueAtTime(.15, ac.currentTime+t); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime+t+.22); o.connect(g).connect(ac.destination); o.start(ac.currentTime+t); o.stop(ac.currentTime+t+.25); }); }catch(e){}
+    toast('Süre doldu. Harika iş! Tamamladım’a dokun.');
+  }
+}
+function sheet(html){
+  closeSheet();
+  const s = document.createElement('div'); s.className = 'scrim'; s.id = 'scrim';
+  s.innerHTML = `<div class="sheet">${html}</div>`;
+  s.addEventListener('click', e => { if (e.target === s) closeSheet(); });
+  document.body.appendChild(s);
+}
+function closeSheet(){ const s = document.getElementById('scrim'); if (s) s.remove(); }
+
+function openSettings(){
+  sheet(`<div class="grab"></div><h2 style="font-size:26px">Ayarlar</h2>
+    <label class="f">Ad</label><input id="snm" value="${esc(S.name)}">
+    <label class="f">Tempo</label>
+    ${Object.entries(TEMPO).map(([k,v]) => `<button class="opt ${S.tempo===k?'on':''}" data-stempo="${k}"><b>${v.name}</b><span>${v.d}</span></button>`).join('')}
+    <label class="f">Alanlar (zaten yaptığın ya da şu an istemediğin alanı kapatabilirsin)</label>
+    ${ORDER.map(a => `<div class="toggle"><span>${AREAS[a].e} ${AREAS[a].t}</span><button class="sw ${S.off[a]?'':'on'}" data-area="${a}" aria-label="${AREAS[a].t}"></button></div>`).join('')}
+    <label class="f">Veri</label>
+    <div class="btnrow"><button class="cta ghost" data-act="export">Dışa aktar</button><button class="cta ghost" data-act="import">İçe aktar</button></div>
+    <button class="cta ghost" data-act="reset" style="color:var(--danger);border-color:#5a3029">Her şeyi sıfırla</button>
+    <p class="note">Veriler yalnızca bu cihazda saklanır. Cihaz değiştirmeden önce dışa aktar.</p>
+    <button class="cta" data-act="ssave">Kaydet</button>`);
+}
+
+function celebrate(kind, data){
+  let html;
+  if (kind === 'level') html = `<div class="emb">${goat(data.n)}</div><div class="eyebrow" style="display:inline-block">Seviye ${pad(data.n)}</div>
+     <h2>${data.name}</h2><p class="note">${data.n===3?'Greatest of all time. 66 gün istikrar. Artık zirvede kalma zamanı.':'21 gün boyunca vazgeçmedin. Boynuzların uzuyor.'}</p><p style="color:var(--gold);font-weight:700">+200 LC</p>`;
+  else if (kind === 'unit'){ const nx = unitFor(data.to + 1);
+    html = `<div style="font-size:60px">🏆</div><h2>Bölüm ${data.n} bitti</h2><p class="note">“${data.title}” tamamlandı.${nx.neu.length?` Sırada: <b style="color:var(--text)">${nx.neu.map(a=>AREAS[a].e+' '+AREAS[a].t).join(', ')}</b>.`:''}</p><p style="color:var(--gold);font-weight:700">+100 LC</p>`; }
+  else html = `<div style="font-size:56px">⛰️</div><h2>Gün ${data.dayNo} tamam</h2><p class="note">Seri: 🔥 ${data.streak} gün. Bir adım daha yukarı.</p><p style="color:var(--gold);font-weight:700">+50 XP · +20 LC</p>`;
+  const c = document.createElement('div'); c.className = 'center';
+  const sparks = Array.from({length: kind==='day'?14:36}, () => `<i class="spark" style="left:${Math.random()*100}%;background:${['#d8b46e','#f3ece0','#b8914a','#7fa6c9'][Math.floor(Math.random()*4)]};animation-delay:${Math.random()*.8}s"></i>`).join('');
+  c.innerHTML = `<div class="celebrate">${sparks}${html}<button class="cta" data-close>Devam</button></div>`;
+  c.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target === c) c.remove(); });
+  document.body.appendChild(c);
+}
+function toast(msg){
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
+}
+
+/* ---------- render & events ---------- */
+function render(){
+  const app = document.getElementById('app');
+  if (!S){ app.innerHTML = vOnboard(); app.style.paddingBottom = '20px'; return; }
+  app.style.paddingBottom = '';
+  const views = {today:vToday, path:vPath, progress:vProgress, wallet:vWallet};
+  app.innerHTML = views[UI.tab]() + `<nav>
+    <button class="${UI.tab==='today'?'on':''}" data-tab="today">${ICON.cal}Bugün</button>
+    <button class="${UI.tab==='path'?'on':''}" data-tab="path">${ICON.path}Yol</button>
+    <button class="${UI.tab==='progress'?'on':''}" data-tab="progress">${ICON.bars}Gelişim</button>
+    <button class="${UI.tab==='wallet'?'on':''}" data-tab="wallet">${ICON.wallet}Cüzdan</button></nav>`;
+  if (UI.tab === 'path'){ const c = document.querySelector('.node.cur'); if (c) requestAnimationFrame(() => c.scrollIntoView({block:'center'})); }
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-tab],[data-task],[data-act],[data-tempo],[data-stempo],[data-area],[data-chest],[data-node]');
+  if (!el) return;
+  const ds = el.dataset;
+  if (ds.tab){ UI.tab = ds.tab; window.scrollTo(0,0); render(); return; }
+  if (ds.task){ openTask(ds.task); return; }
+  if (ds.tempo){ UI.onb.name = (document.getElementById('nm')||{}).value || UI.onb.name; UI.onb.tempo = ds.tempo; render(); return; }
+  if (ds.stempo){ document.querySelectorAll('[data-stempo]').forEach(b => b.classList.toggle('on', b === el)); el.closest('.sheet').dataset.tempo = ds.stempo; return; }
+  if (ds.area){ el.classList.toggle('on'); return; }
+  if (ds.node){ const n = +ds.node, cnt = completedCount();
+    if (n <= cnt) toast(`Gün ${n} tamamlandı ✓`);
+    else if (n === cnt + 1){ UI.tab = 'today'; render(); window.scrollTo(0,0); }
+    else toast(`Gün ${n}: önceki günleri tamamla 🔒`);
+    return; }
+  if (ds.chest){
+    if (S.chests[ds.chest]) return toast('Bu sandık açıldı');
+    if (ds.reached !== '1') return toast('Sandığa ulaşmak için yürümeye devam 🔒');
+    S.chests[ds.chest] = 1; addLC(50, 'Sandık açıldı'); save(); render(); toast('🎁 +50 LC'); return;
+  }
+  const a = ds.act;
+  if (a === 'onbnext'){ if (UI.onb.step === 1) UI.onb.name = document.getElementById('nm').value.trim(); UI.onb.step++; render(); window.scrollTo(0,0); }
+  else if (a === 'onbdone'){ S = fresh(UI.onb.name, UI.onb.tempo); save(); UI.tab = 'today'; render(); window.scrollTo(0,0); toast(S.name ? `Hoş geldin, ${S.name} 🐐` : 'Hoş geldin 🐐'); }
+  else if (a === 'settings') openSettings();
+  else if (a === 'ttoggle'){
+    if (T.left <= 0) return;
+    if (T.running){ T.left = Math.max(0, (T.endAt - Date.now())/1000); T.running = false; }
+    else { T.endAt = Date.now() + T.left*1000; T.running = true; }
+  }
+  else if (a === 'treset'){ T.running = false; T.left = T.total; }
+  else if (a === 'tdone'){
+    const min = +document.getElementById('tmin').value || 0, note = document.getElementById('tnote').value;
+    T = null; clearInterval(tick); closeSheet(); setTask(ds.id, min, note);
+  }
+  else if (a === 'tundo'){ T = null; closeSheet(); undoTask(ds.id); }
+  else if (a === 'buyfreeze'){
+    if (S.lc >= FREEZE_PRICE && S.freezes < FREEZE_MAX){ S.freezes++; addLC(-FREEZE_PRICE, 'Seri kalkanı alındı'); save(); render(); toast('🛡️ Kalkan hazır'); }
+  }
+  else if (a === 'ssave'){
+    const sh = el.closest('.sheet');
+    S.name = document.getElementById('snm').value.trim();
+    if (sh.dataset.tempo) S.tempo = sh.dataset.tempo;
+    document.querySelectorAll('[data-area]').forEach(b => { if (b.classList.contains('on')) delete S.off[b.dataset.area]; else S.off[b.dataset.area] = 1; });
+    save(); closeSheet(); render(); toast('Kaydedildi');
+  }
+  else if (a === 'export'){
+    const blob = new Blob([JSON.stringify(S, null, 1)], {type:'application/json'});
+    const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = `onelife-${todayKey()}.json`; l.click();
+  }
+  else if (a === 'import'){
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/json';
+    inp.onchange = () => { const f = inp.files[0]; if (!f) return; f.text().then(t => { try{ const d = JSON.parse(t); if (!d.days) throw 0; S = d; save(); closeSheet(); render(); toast('İçe aktarıldı'); }catch(e){ toast('Dosya okunamadı'); } }); };
+    inp.click();
+  }
+  else if (a === 'reset'){
+    if (confirm('Tüm ilerleme silinecek. Emin misin?')){ localStorage.removeItem(K); S = null; UI = {tab:'today'}; closeSheet(); render(); }
+  }
+});
+
+if (S) processMissed();
+render();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S){ processMissed(); if (!document.getElementById('scrim')) render(); } });
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
